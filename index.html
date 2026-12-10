@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Hondo: un juego idle de luz y profundidad para el celu. Sin anuncios, sin compras, sin esperas.">
+<meta name="theme-color" content="#040a12">
+<title>Hondo</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icono-32.png">
+<link rel="icon" type="image/svg+xml" href="assets/icono.svg">
+<link rel="apple-touch-icon" href="assets/icono-apple-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/pantalla.css">
+<link rel="stylesheet" href="styles/ambiente.css">
+<link rel="stylesheet" href="styles/paneles.css">
+<link rel="stylesheet" href="styles/escena.css">
+<link rel="stylesheet" href="styles/colecciones.css">
+<link rel="stylesheet" href="styles/cuidado.css">
+</head>
+<body>
+<canvas id="fondo" aria-hidden="true"></canvas>
+<div id="velo-zona" aria-hidden="true"></div>
+<div id="app">
+  <header id="hud">
+    <p id="hud-luz"><span id="luz-valor" class="cifra">0</span> <span class="hud-unidad">luz</span></p>
+    <p id="hud-prod"><span id="prod-valor" class="cifra">0</span> /s</p>
+    <button id="btn-ajustes" class="boton-icono" type="button" aria-label="Ajustes" data-panel="ajustes">⚙</button>
+    <p id="hud-prof"><span id="metros-valor" class="cifra">0 m</span> <span id="zona-nombre"></span></p>
+    <div id="hud-monedas">
+      <span id="perlas-caja" hidden><span id="perlas-valor" class="cifra">0</span></span>
+      <span id="ecos-caja" hidden><span id="ecos-valor" class="cifra">0</span></span>
+      <span id="fragmentos-caja" hidden><span id="fragmentos-valor" class="cifra">0</span></span>
+      <span id="desafio-caja" hidden><span id="desafio-texto"></span></span>
+      <span id="presion-caja" hidden><span id="presion-valor" class="cifra">0</span></span>
+    </div>
+    <div id="objetivo">
+      <span id="objetivo-texto"></span>
+      <div class="barra"><div id="objetivo-barra" class="barra__relleno"></div></div>
+    </div>
+    <div id="encargos" class="encargos" role="group" aria-label="Encargos" hidden></div>
+  </header>
+  <main id="escena">
+    <div id="potenciadores"></div>
+    <button id="criatura" type="button" aria-label="Tocar la criatura"></button>
+    <div id="habilidades" class="habilidades" role="group" aria-label="Habilidades" hidden></div>
+    <div id="combo" hidden><span id="combo-valor" class="cifra"></span></div>
+    <div id="capa-eventos"></div>
+    <div id="guardian" class="guardian" hidden></div>
+    <p id="pista" role="status" aria-live="polite"></p>
+  </main>
+  <div id="paneles">
+    <section id="panel-criaturas" class="panel" role="tabpanel" aria-labelledby="tab-criaturas"></section>
+    <section id="panel-superficie" class="panel" role="tabpanel" aria-labelledby="tab-superficie" hidden></section>
+    <section id="panel-desafios" class="panel" role="tabpanel" aria-labelledby="tab-desafios" hidden></section>
+    <section id="panel-abismo" class="panel" role="tabpanel" aria-labelledby="tab-abismo" hidden></section>
+    <section id="panel-fosa" class="panel" role="tabpanel" aria-labelledby="tab-fosa" hidden></section>
+    <section id="panel-logros" class="panel" role="tabpanel" aria-labelledby="tab-logros" hidden></section>
+    <section id="panel-ajustes" class="panel" role="tabpanel" aria-label="Ajustes" hidden></section>
+  </div>
+  <nav id="pestanas" role="tablist" aria-label="Secciones">
+    <button id="tab-criaturas" class="pestana" type="button" role="tab" aria-selected="true" aria-controls="panel-criaturas" data-panel="criaturas">Cria&shy;turas</button>
+    <button id="tab-superficie" class="pestana" type="button" role="tab" aria-selected="false" aria-controls="panel-superficie" data-panel="superficie">Super&shy;ficie</button>
+    <button id="tab-desafios" class="pestana" type="button" role="tab" aria-selected="false" aria-controls="panel-desafios" data-panel="desafios">Desa&shy;fíos</button>
+    <button id="tab-abismo" class="pestana" type="button" role="tab" aria-selected="false" aria-controls="panel-abismo" data-panel="abismo">Abismo</button>
+    <button id="tab-fosa" class="pestana" type="button" role="tab" aria-selected="false" aria-controls="panel-fosa" data-panel="fosa">Fosa</button>
+    <button id="tab-logros" class="pestana" type="button" role="tab" aria-selected="false" aria-controls="panel-logros" data-panel="logros">Bitácora</button>
+  </nav>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="secuencia" aria-hidden="true" hidden></div>
+<div id="avisos" aria-live="polite"></div>
+<div id="anuncio" aria-live="assertive"></div>
+<dialog id="dialogo"></dialog>
+<dialog id="ficha" class="hoja" aria-labelledby="ficha-titulo"></dialog>
+<section id="error-arranque" hidden>
+  <h2>No se pudo arrancar el juego.</h2>
+  <p>Recargá la página. Tu partida guardada no se tocó.</p>
+  <button id="btn-recargar" class="boton boton--primario" type="button">Recargar</button>
+</section>
+<noscript>Hondo necesita JavaScript para funcionar.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

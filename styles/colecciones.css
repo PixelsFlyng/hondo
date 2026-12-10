@@ -1,0 +1,165 @@
+/* Hondo v2: mejoras de la partida, ficha, bitácora, logros por categoría, gráfico y ajustes nuevos. */
+
+/* Punto de novedad en una pestaña (sin tocar su texto) */
+.pestana--aviso::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 10%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--punto-aviso);
+  box-shadow: 0 0 0 2px var(--fondo-1), 0 0 8px var(--punto-aviso);
+}
+
+/* Conmutadores y filas de chips */
+.conmutador { display: flex; gap: var(--espacio-2); margin-bottom: var(--espacio-3); }
+.conmutador .chip { flex: 1; }
+.chips-fila { display: flex; gap: var(--espacio-2); overflow-x: auto; padding: 2px 0 var(--espacio-2); scrollbar-width: thin; }
+.chips-fila .chip { flex: none; }
+
+/* Criaturas: nombre que abre la ficha y chip "Rinde más" */
+.fila__ficha {
+  min-height: var(--tactil);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fila__cabeza { flex-wrap: wrap; row-gap: 0; }
+.fila__ficha { flex: 0 1 auto; max-width: 100%; }
+.fila__ficha:disabled { cursor: default; }
+.fila__ficha:not(:disabled) { text-decoration: underline dotted; text-underline-offset: 3px; }
+.chip-rinde {
+  flex: none;
+  padding: 2px var(--espacio-2);
+  border: 1px solid var(--c-ok);
+  border-radius: var(--r-pill);
+  color: var(--c-ok);
+  font-size: var(--t-xs);
+  font-weight: var(--peso-medio);
+}
+
+/* Mejoras de la partida */
+.mejoras__fija { margin-bottom: var(--espacio-2); }
+.mejoras { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--espacio-2); }
+.mejora {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  padding: var(--espacio-2);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--radio);
+  background: var(--c-superficie);
+  color: var(--c-texto);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mejora__nombre { overflow-wrap: anywhere; }
+.mejora__efecto { overflow-wrap: anywhere; }
+.mejora__costo { align-self: end; font-size: var(--t-sm); }
+.mejora:disabled { cursor: default; }
+.mejora.asequible { border-color: var(--c-acento); box-shadow: var(--brillo); }
+.mejora.bloqueado { border-style: dashed; color: var(--texto-tenue); }
+.mejoras__tira { display: flex; gap: var(--espacio-2); overflow-x: auto; padding-bottom: var(--espacio-2); }
+.mejora-comprada {
+  flex: none;
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--r-pill);
+  background: var(--acento-tinte);
+  color: var(--c-texto-suave);
+  font-size: var(--t-xs);
+  white-space: nowrap;
+}
+
+/* Ficha de criatura */
+.ficha { display: grid; gap: var(--espacio-2); padding: var(--espacio-4); }
+.ficha__titulo { margin: 0; font-size: var(--t-lg); }
+.ficha__datos li { padding: var(--espacio-1) 0; border-bottom: 1px solid var(--c-borde); }
+.sinergia { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--espacio-2); align-items: baseline; padding: var(--espacio-1) 0; color: var(--c-texto-suave); }
+.sinergia > .etiqueta { grid-column: 2; }
+.sinergia--activa { color: var(--c-texto); }
+.sinergia__marca { color: var(--c-ok); font-weight: var(--peso-fuerte); }
+.ficha .boton { width: 100%; margin-top: var(--espacio-2); }
+
+/* Bitácora */
+.bitacora__total { font-size: var(--t-lg); font-weight: var(--peso-medio); }
+.bitacora__pista { padding: var(--espacio-2) var(--espacio-3); border-left: 3px solid var(--aviso); color: var(--bitacora-tinta); font-style: italic; }
+.bitacora__entrada { background: var(--bitacora-papel); color: var(--bitacora-tinta); }
+.bitacora__grupo { margin-bottom: var(--espacio-3); }
+.bitacora__grupo--completo { border-left: 3px solid var(--aviso); padding-left: var(--espacio-2); }
+.casilleros { display: grid; grid-template-columns: repeat(auto-fill, 64px); gap: var(--espacio-2); }
+.casillero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 4px;
+  border: 1px solid var(--c-borde);
+  border-radius: 12px;
+  background: var(--c-superficie);
+  color: var(--c-texto);
+  font-size: var(--t-xs);
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.casillero__nombre { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; max-width: 100%; }
+.casillero--oculto { background: var(--c-superficie-2); color: var(--texto-tenue); border-style: dashed; cursor: default; }
+.casillero[aria-pressed="true"] { border-color: var(--c-acento); box-shadow: var(--brillo); }
+.casillero--rara { border-color: transparent; background: linear-gradient(var(--c-superficie), var(--c-superficie)) padding-box, var(--rareza-grad) border-box; border-width: 2px; box-shadow: var(--rareza-brillo); }
+.casillero--nuevo::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--aviso);
+}
+.fragmentos { display: grid; gap: var(--espacio-2); }
+.fragmento { padding: var(--espacio-3); border-radius: var(--radio); background: var(--bitacora-papel); color: var(--bitacora-tinta); }
+.fragmento strong { color: var(--rareza); }
+
+/* Gráfico de estadísticas */
+.grafico { display: block; width: 100%; height: 160px; margin: var(--espacio-2) 0; border: 1px solid var(--c-borde); border-radius: var(--radio); background: var(--c-superficie); }
+
+/* Ajustes */
+.campo-volumen { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--espacio-3); padding: 0 var(--espacio-2); }
+.tarjeta--error { border-color: var(--c-error); color: var(--c-error); }
+.tarjeta--error .etiqueta { color: var(--c-texto-suave); }
+.ajustes__partida .fila-botones { margin: var(--espacio-2) 0; }
+
+/* Mínimo táctil de ancho (C16) */
+.fila__ficha, .chips-fila .chip { min-width: var(--tactil); }
+
+/* v3: números muy largos (se achican, no se parten) y estado "Completo" con marco dorado */
+.num-largo { font-size: 0.9em; white-space: nowrap; }
+.num-xl { font-size: 0.78em; white-space: nowrap; }
+.bitacora__total--completo, .logros__resumen--completo {
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 2px solid var(--aviso);
+  border-radius: var(--radio);
+  color: var(--aviso);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--aviso) 40%, transparent);
+}
+
+/* Hondo v4: Ajustes > Acerca de (filas que abren una hoja de lectura) */
+.fila-acerca { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; padding: 0 var(--espacio-3);
+  margin-bottom: var(--espacio-1); border: 1px solid var(--c-borde); border-radius: var(--radio); background: var(--c-superficie-2, var(--c-superficie));
+  color: var(--c-texto); font: inherit; text-align: left; cursor: pointer; }
+.fila-acerca:focus-visible { outline: 3px solid var(--c-texto); outline-offset: 2px; }
+.fila-acerca__flecha { font-size: 1.5rem; opacity: .7; }
+.acerca-hoja__texto { margin: 0; line-height: 1.55; }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="mar" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#14405e"/>
+      <stop offset="0.55" stop-color="#08121f"/>
+      <stop offset="1" stop-color="#040a12"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7bf4f4" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7bf4f4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="campana" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9fffb"/>
+      <stop offset="1" stop-color="#7bf4f4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#mar)"/>
+  <g transform="translate(256 256) scale(0.72) translate(-256 -288)">
+    <circle cx="256" cy="215" r="190" fill="url(#halo)"/>
+    <path d="M120 250 A136 136 0 0 1 392 250 Q356 282 324 250 Q290 282 256 250 Q222 282 188 250 Q156 282 120 250 Z" fill="url(#campana)"/>
+    <g fill="none" stroke="#7bf4f4" stroke-width="16" stroke-linecap="round">
+      <path d="M188 286 Q160 340 190 392 Q206 420 192 452"/>
+      <path d="M256 290 Q232 350 262 400 Q278 430 262 462"/>
+      <path d="M324 286 Q352 340 322 392 Q306 420 320 452"/>
+    </g>
+    <circle cx="214" cy="190" r="14" fill="#ffffff" fill-opacity="0.7"/>
+  </g>
+</svg>

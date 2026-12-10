@@ -1,0 +1,83 @@
+/* Hondo: avisos, anuncios y diálogos. Colores solo de las variables de base.css. */
+
+#avisos {
+  top: var(--avisos-top, calc(env(safe-area-inset-top) + 4.5rem));
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  align-items: center;
+}
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--c-superficie-2) 92%, transparent);
+  box-shadow: var(--sombra-chica);
+  font-size: var(--t-sm);
+  text-align: center;
+  overflow-wrap: anywhere;
+  animation: aviso-entra var(--d-normal) var(--curva) both;
+}
+.aviso--ok { border-color: var(--c-ok); }
+.aviso--error { border-color: var(--c-error); }
+.aviso--logro { border-color: var(--c-luz); box-shadow: 0 0 14px hsl(45 100% 70% / 0.3); }
+.aviso--fijo { pointer-events: auto; border-color: var(--c-acento); box-shadow: var(--brillo); }
+.aviso.saliendo { animation: aviso-sale 250ms var(--curva) both; }
+
+#anuncio .anuncio__caja {
+  --anuncio-h: var(--zona-h);
+  display: grid;
+  gap: var(--espacio-2);
+  justify-items: center;
+  max-width: 92vw;
+  padding: var(--espacio-5) var(--espacio-4);
+  text-align: center;
+  animation: anuncio-entra var(--d-lenta) var(--curva) both;
+}
+#anuncio .anuncio__caja.saliendo { animation: anuncio-sale 300ms ease-in both; }
+.anuncio__titulo {
+  font-size: clamp(var(--t-xl), 11vw, var(--t-hero));
+  font-weight: var(--peso-fuerte);
+  line-height: 1.1;
+  color: hsl(var(--anuncio-h) 85% 78%);
+  text-shadow: 0 0 24px hsl(var(--anuncio-h) 90% 60% / 0.7), 0 2px 8px var(--fondo-0);
+  overflow-wrap: anywhere;
+}
+.anuncio__subtitulo {
+  font-size: var(--t-lg);
+  color: var(--c-texto);
+  text-shadow: 0 2px 8px var(--fondo-0);
+}
+
+#dialogo {
+  width: min(92vw, 420px);
+  padding: 0;
+  border: 1px solid var(--c-borde);
+  border-radius: var(--r-lg);
+  background: var(--c-superficie-2);
+  color: var(--c-texto);
+  box-shadow: var(--sombra), var(--brillo);
+}
+#dialogo[open] { animation: aviso-entra var(--d-normal) var(--curva) both; }
+#dialogo::backdrop { background: color-mix(in srgb, var(--fondo-0) 70%, transparent); }
+.dialogo__cuerpo { display: grid; gap: var(--espacio-3); padding: var(--espacio-5) var(--espacio-4) var(--espacio-4); }
+.dialogo__titulo { font-size: var(--t-lg); font-weight: var(--peso-medio); color: var(--c-acento); }
+.dialogo__texto { color: var(--c-texto-suave); overflow-wrap: anywhere; }
+.dialogo__lineas { display: grid; gap: var(--espacio-1); font-size: var(--t-sm); }
+.dialogo__lineas li { padding: var(--espacio-1) 0; border-bottom: 1px solid var(--c-borde); overflow-wrap: anywhere; }
+.dialogo__botones { display: flex; gap: var(--espacio-2); margin-top: var(--espacio-2); }
+.dialogo__botones .boton { flex: 1; }
+
+@keyframes aviso-entra { from { opacity: 0; transform: translateY(-8px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes aviso-sale { from { opacity: 1; } to { opacity: 0; transform: translateY(-6px); } }
+@keyframes anuncio-entra { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes anuncio-sale { from { opacity: 1; } to { opacity: 0; transform: scale(1.04); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso, #anuncio .anuncio__caja, #dialogo[open] { animation-duration: 1ms; }
+}

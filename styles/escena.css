@@ -1,0 +1,330 @@
+/* Hondo: escena v2. Encargos, habilidades, guardián, secuencia de reinicio y rareza. Solo tokens y variables de base.css. */
+
+/* Encargos: tira de chips de 44 px bajo el objetivo */
+#hud > #encargos { grid-column: 1 / -1; }
+.encargos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-2);
+}
+.encargo {
+  --p: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--tactil);
+  padding: 3px var(--espacio-2) 0;
+  border: 1px solid var(--c-borde);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--c-superficie) 88%, transparent);
+  color: var(--c-texto);
+  font-size: var(--t-xs);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--d-normal), transform var(--d-rapida);
+}
+.encargo:active { transform: scale(0.97); }
+/* Dos líneas como máximo: con números largos o texto grande no se corta en una sola */
+.encargo__texto, .encargo__premio { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.2; }
+.encargo__texto { font-weight: var(--peso-medio); }
+.encargo__premio { color: var(--c-luz); }
+.encargo__barra { display: block; height: 4px; margin: 2px calc(var(--espacio-2) * -1) 0; background: var(--c-superficie-2); }
+.encargo__relleno { display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--c-acento); transition: width var(--d-normal) var(--curva); }
+.encargo.completo { border-color: var(--c-ok); animation: encargo-late 1s ease-in-out infinite alternate; }
+.encargo.completo .encargo__texto { color: var(--c-ok); font-weight: var(--peso-fuerte); }
+.encargo.completo .encargo__relleno { background: var(--c-ok); }
+.encargo.entra { animation: encargo-entra 300ms var(--curva) both; }
+.encargo.sale { animation: encargo-sale 300ms var(--curva) both; pointer-events: none; }
+.encargo-detalle {
+  flex: 1 1 100%;
+  display: grid;
+  gap: var(--espacio-1);
+  padding: var(--espacio-3);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--r-lg);
+  background: var(--c-superficie-2);
+  font-size: var(--t-sm);
+}
+.encargo-detalle__dato { color: var(--c-texto-suave); overflow-wrap: anywhere; }
+.encargo-detalle__botones { display: flex; gap: var(--espacio-2); margin-top: var(--espacio-1); }
+.encargo-detalle__botones .boton { flex: 1; }
+
+/* Habilidades: columna de botones redondos a la derecha de la criatura */
+.habilidades {
+  position: absolute;
+  right: var(--espacio-3);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  z-index: 2;
+}
+.hab {
+  --c: 0;
+  --hab: var(--hab-1);
+  position: relative;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--hab) calc(var(--c) * 1turn), var(--c-superficie-2) 0);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hab--2 { --hab: var(--hab-2); }
+.hab--3 { --hab: var(--hab-3); }
+.hab--4 { --hab: var(--hab-4); }
+.hab__centro {
+  position: absolute;
+  inset: 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-superficie);
+  color: var(--hab);
+  font-family: var(--fuente-num);
+  font-size: var(--t-lg);
+  font-weight: var(--peso-fuerte);
+}
+.hab[data-estado="cargando"] .hab__icono { opacity: 0.45; }
+.hab[data-estado="lista"] { animation: hab-late 1.2s ease-in-out infinite; box-shadow: 0 0 14px var(--hab); }
+.hab[data-estado="lista"]::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--hab);
+  box-shadow: 0 0 8px var(--hab);
+  animation: hab-destello 1.2s ease-in-out infinite;
+}
+.hab[data-estado="activa"] { box-shadow: 0 0 18px var(--hab); }
+.hab[data-estado="activa"] .hab__centro { font-size: var(--t-md); }
+.hab:active { transform: scale(0.94); }
+
+/* Halo de la criatura central mientras dura una habilidad */
+#criatura { transition: box-shadow var(--d-lenta); border-radius: 50%; }
+#criatura[data-halo] { box-shadow: 0 0 36px 6px color-mix(in srgb, var(--halo, var(--hab-1)) 55%, transparent); }
+#criatura[data-halo~="1"] { --halo: var(--hab-1); }
+#criatura[data-halo~="2"] { --halo: var(--hab-2); }
+#criatura[data-halo~="3"] { --halo: var(--hab-3); }
+#criatura[data-halo~="4"] { --halo: var(--hab-4); }
+
+/* Guardián: arriba de la escena; nunca tapa la barra de pestañas */
+#escena.con-guardian::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.28);
+  pointer-events: none;
+}
+.guardian {
+  position: absolute;
+  top: var(--espacio-2);
+  left: var(--espacio-4);
+  right: var(--espacio-4);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "cuerpo nombre" "cuerpo vida" "cuerpo tiempo" "cuerpo pista";
+  align-items: center;
+  column-gap: var(--espacio-3);
+  row-gap: var(--espacio-1);
+  pointer-events: none;
+}
+.guardian > * { pointer-events: auto; }
+.guardian__barra { grid-area: vida; width: 100%; height: 14px; border-radius: var(--r-pill); background: var(--c-superficie-2); overflow: hidden; }
+.guardian__vida { height: 100%; width: calc(var(--p, 1) * 100%); background: var(--guardian); transition: width var(--d-rapida); }
+.guardian__tiempo { grid-area: tiempo; width: 100%; height: 6px; border-radius: var(--r-pill); background: var(--c-superficie-2); overflow: hidden; }
+.guardian__resto { height: 100%; width: calc(var(--p, 1) * 100%); background: var(--c-acento); }
+.guardian__nombre { grid-area: nombre; font-size: var(--t-sm); font-weight: var(--peso-medio); color: var(--guardian); text-shadow: 0 1px 6px var(--fondo-0); }
+.guardian__pista { grid-area: pista; font-size: var(--t-xs); color: var(--c-texto-suave); pointer-events: none; }
+.guardian__cuerpo {
+  grid-area: cuerpo;
+  width: clamp(48px, 15vw, 64px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--guardian);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--guardian) 60%, transparent));
+  transition: transform 80ms;
+}
+.guardian__cuerpo.golpe { transform: translateX(4px) scale(0.96); }
+.guardian__svg { width: 100%; height: 100%; fill: currentColor; stroke: none; }
+.guardian__svg .trazo { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.guardian__svg .trazo.ancho { stroke-width: 12; }
+.guardian__svg .ojo { fill: var(--sobre-guardian); }
+.guardian.entra .guardian__cuerpo { animation: guardian-entra 600ms var(--curva) both; }
+.guardian.se-va { animation: guardian-va 600ms var(--curva) both; }
+.guardian.solo-reintento { top: auto; bottom: 2.4rem; display: flex; justify-content: center; }
+.guardian__reintento { border-color: var(--guardian); color: var(--guardian); }
+
+/* Secuencia del reinicio */
+#secuencia {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--espacio-2);
+  text-align: center;
+  overflow: hidden;
+  touch-action: manipulation;
+  --col: var(--perla);
+  animation: sec-fondo 3s linear both;
+}
+#secuencia.sec--esencia { --col: var(--esencia); }
+#secuencia.sec--abismo { --col: var(--abismo); }
+.sec__pulso {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 90vmax;
+  height: 90vmax;
+  margin: -45vmax 0 0 -45vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(205 232 255 / 0.95) 0%, color-mix(in srgb, var(--col) 45%, transparent) 40%, transparent 68%);
+  opacity: 0;
+  transform: scale(0);
+  animation: sec-pulso 700ms var(--curva) 400ms both;
+}
+.sec__subida {
+  position: absolute;
+  inset: -50% 0 0;
+  background: repeating-linear-gradient(to top, transparent 0 46px, color-mix(in srgb, var(--col) 16%, transparent) 46px 47px);
+  opacity: 0;
+  animation: sec-subida 1200ms linear 1100ms both;
+}
+.sec__profundidad {
+  position: absolute;
+  top: 18%;
+  font-size: var(--t-lg);
+  color: var(--c-texto-suave);
+  opacity: 0;
+  animation: sec-aparece 200ms ease 900ms both;
+}
+.sec__titulo {
+  margin: 0;
+  font-size: var(--t-xl);
+  font-weight: var(--peso-fuerte);
+  color: var(--c-texto);
+  opacity: 0;
+  animation: sec-golpe 500ms var(--curva-rebote) 2300ms both;
+}
+.sec__ganancia {
+  margin: 0;
+  font-size: clamp(var(--t-xl), 14vw, var(--t-hero));
+  font-weight: var(--peso-fuerte);
+  color: var(--col);
+  text-shadow: 0 0 24px var(--col), 0 2px 8px var(--fondo-0);
+  opacity: 0;
+  animation: sec-golpe 500ms var(--curva-rebote) 2300ms both;
+}
+#secuencia.sec--corta { animation: sec-fondo-corto 1s linear both; }
+.sec--corta .sec__pulso, .sec--corta .sec__subida, .sec--corta .sec__profundidad { display: none; }
+.sec--corta .sec__titulo, .sec--corta .sec__ganancia { animation: sec-aparece 250ms ease 0s both; }
+
+/* Avisos de rareza y secreto */
+.aviso--rareza {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--c-superficie-2), var(--c-superficie-2)) padding-box,
+    var(--rareza-grad) border-box;
+  background-size: 100% 100%, 300% 100%;
+  color: var(--rareza);
+  box-shadow: var(--rareza-brillo);
+  animation: aviso-entra var(--d-normal) var(--curva) both, marco-gira 3s linear infinite;
+}
+.aviso--secreto { border-color: var(--hab-3); color: var(--hab-3); }
+.aviso--sugerencia { flex-wrap: wrap; justify-content: center; }
+
+/* Mientras no estabas: las líneas entran de a una */
+.ausencia__linea { opacity: 0; transform: translateX(-12px); }
+.ausencia__linea.entra { animation: linea-entra 160ms var(--curva) forwards; }
+
+@keyframes encargo-late { from { box-shadow: 0 0 0 transparent; } to { box-shadow: 0 0 12px var(--c-ok); } }
+@keyframes encargo-entra { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes encargo-sale { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.8); } }
+@keyframes hab-late { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes hab-destello { 0%, 100% { opacity: 0.4; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes guardian-entra {
+  0% { opacity: 0; transform: translateY(60px); }
+  50% { opacity: 1; transform: translateY(0); }
+  62% { transform: translateX(-5px); }
+  74% { transform: translateX(5px); }
+  86% { transform: translateX(-3px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes guardian-va { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-40px); } }
+@keyframes sec-fondo {
+  0% { background: rgb(4 10 18 / 0); }
+  35% { background: rgb(4 10 18 / 0.8); }
+  88% { background: rgb(4 10 18 / 0.8); }
+  100% { background: rgb(4 10 18 / 0); }
+}
+@keyframes sec-fondo-corto { 0% { background: rgb(4 10 18 / 0); } 30%, 80% { background: rgb(4 10 18 / 0.75); } 100% { background: rgb(4 10 18 / 0); } }
+@keyframes sec-pulso { 0% { opacity: 0; transform: scale(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
+@keyframes sec-subida { 0% { opacity: 0; transform: translateY(0); } 20%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(50%); } }
+@keyframes sec-aparece { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sec-golpe { 0% { opacity: 0; transform: scale(1.6); } 100% { opacity: 1; transform: none; } }
+@keyframes marco-gira { to { background-position: 0 0, 300% 0; } }
+@keyframes linea-entra { to { opacity: 1; transform: none; } }
+
+/* Con movimiento reducido o modo ahorro, nada late ni gira: queda un fundido corto */
+:root[data-movimiento="reducido"] .encargo.completo,
+:root[data-movimiento="reducido"] .hab[data-estado="lista"],
+:root[data-movimiento="reducido"] .hab[data-estado="lista"]::after,
+:root[data-ahorro="si"] .encargo.completo,
+:root[data-ahorro="si"] .hab[data-estado="lista"],
+:root[data-ahorro="si"] .aviso--rareza { animation: none; }
+:root[data-movimiento="reducido"] .ausencia__linea { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .encargo.completo, .hab[data-estado="lista"], .hab[data-estado="lista"]::after { animation: none; }
+  .ausencia__linea { opacity: 1; transform: none; }
+}
+
+/* Escena sin superposiciones. Con habilidades, el combo y el guardián dejan libre su columna (botones de 52 px).
+   Los potenciadores van debajo de la fila del combo; con guardián se apilan guardián, combo y potenciadores.
+   Las alturas salen de los tokens (interlínea 1,4): acompañan al tamaño de texto sin leer el layout. */
+#escena {
+  --der: var(--espacio-4);
+  --alto-guardian: calc(1.4 * (var(--t-sm) + var(--t-xs)) + 20px + 3 * var(--espacio-1));
+  --alto-combo: calc((1.4rem + 2 * var(--espacio-1) + 2px) * 1.25); /* con su escala máxima */
+}
+#escena:has(> #habilidades:not([hidden])) { --der: calc(52px + var(--espacio-3) + var(--espacio-2)); }
+#combo { right: var(--der); }
+#potenciadores { top: calc(var(--espacio-2) + var(--alto-combo) + var(--espacio-1)); }
+.guardian { right: var(--der); }
+.guardian__nombre, .guardian__pista { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Con guardián el combo no crece (su fila queda justa) y los potenciadores van en filas; con texto 2 y 3,
+   en una sola fila que recorta cada uno con "…", para que no lleguen a la pista de abajo. */
+#escena.con-guardian #combo { top: calc(2 * var(--espacio-2) + var(--alto-guardian)); transform: none; }
+#escena.con-guardian #potenciadores {
+  top: calc(2 * var(--espacio-2) + var(--alto-guardian) + var(--alto-combo) / 1.25 + var(--espacio-1));
+  right: var(--der);
+  flex-flow: row wrap;
+  gap: var(--espacio-1);
+}
+:root:is([data-texto="2"], [data-texto="3"]) #escena.con-guardian #potenciadores { flex-wrap: nowrap; }
+:root:is([data-texto="2"], [data-texto="3"]) #escena.con-guardian .potenciador {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

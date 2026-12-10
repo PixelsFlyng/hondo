@@ -1,0 +1,69 @@
+/* v3: velo de transición de zona, aviso de respaldo y bloques de Ajustes (almacenamiento y respaldo). */
+
+/* Velo: detrás de la interfaz y delante de #fondo (viene justo después en el HTML). Solo opacity y transform. */
+#velo-zona {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, var(--velo-color, hsl(var(--velo-h, 180) 85% 58%)) 0%, transparent 70%);
+  will-change: opacity, transform;
+}
+
+/* Con la tira visible, los paneles dejan espacio abajo para llegar al final. */
+html[data-aviso-respaldo] .panel { padding-bottom: calc(var(--aviso-respaldo-alto) * 2 + var(--espacio-4)); }
+
+/* Aviso de respaldo: tira pegada arriba de la barra inferior; no es modal ni tapa la barra. */
+.aviso-respaldo {
+  position: fixed;
+  left: var(--espacio-2);
+  right: var(--espacio-2);
+  bottom: calc(var(--barra-alto) + env(safe-area-inset-bottom) + var(--espacio-2));
+  z-index: 55;
+  max-width: 464px;
+  min-height: var(--aviso-respaldo-alto);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  background: var(--c-superficie-2);
+  border: 1px solid var(--c-borde);
+  border-radius: 14px;
+  animation: respaldo-entra var(--d-normal) var(--curva);
+}
+.aviso-respaldo__icono { flex: none; color: var(--c-acento); font-weight: var(--peso-medio); }
+.aviso-respaldo__texto { flex: 1 1 0; min-width: 0; font-size: var(--t-xs); color: var(--c-texto); }
+.aviso-respaldo__botones { flex: 1 1 100%; display: flex; gap: var(--espacio-2); }
+.aviso-respaldo__botones .boton { flex: 1; min-height: var(--tactil); }
+.aviso-respaldo--ok { border-color: var(--c-ok); }
+.aviso-respaldo--ok .aviso-respaldo__texto, .aviso-respaldo--ok .aviso-respaldo__icono { color: var(--c-ok); }
+@keyframes respaldo-entra { from { transform: translateY(16px); opacity: 0; } }
+@media (min-width: 900px) {
+  .aviso-respaldo { left: auto; right: var(--espacio-4); bottom: var(--espacio-4); width: 440px; margin: 0; }
+}
+html[data-movimiento="reducido"] .aviso-respaldo, html[data-ahorro="si"] .aviso-respaldo { animation: none; }
+@media (prefers-reduced-motion: reduce) { .aviso-respaldo { animation: none; } }
+
+/* Ajustes: almacenamiento (ícono y texto, nunca solo color) y selector de respaldo. */
+.estado-almacen { border-color: var(--desprotegido); }
+.estado-almacen--protegida { border-color: var(--protegido); }
+.estado-fila { display: flex; align-items: center; gap: var(--espacio-3); }
+.estado-texto { margin: 0; flex: 1; min-width: 0; }
+.estado-icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  border: 2px solid var(--desprotegido);
+  border-radius: 6px 6px 14px 14px;
+  color: var(--desprotegido);
+  font-weight: var(--peso-medio);
+}
+.estado-almacen--protegida .estado-icono { border-color: var(--protegido); color: var(--protegido); }
+.estado-almacen .boton { margin-top: var(--espacio-3); }
+.segmentos { display: flex; gap: var(--espacio-2); margin-top: var(--espacio-2); }
+.chip--segmento { flex: 1; min-width: 0; min-height: var(--tactil); }

@@ -1,0 +1,183 @@
+/* Hondo: tokens de diseño. Todo como variables en :root.
+   La zona actual fija --h (matiz, 0 a 360) desde JS: el resto se deriva. */
+:root {
+  color-scheme: dark;
+
+  /* Matiz de la zona (la 1 arranca en cian). JS: el.style.setProperty('--h', n) */
+  --h: 180;
+
+  /* Fondos (mar de noche, fijos) */
+  --fondo-0: #040a12;
+  --fondo-1: #08121f;
+  --superficie: #0d1b2c;
+  --superficie-2: #14283d;
+  --borde: #2a4a68;
+
+  /* Texto */
+  --texto: #e6f4fa;          /* 15,4:1 sobre superficie */
+  --texto-suave: #9db8c8;    /* 8,4:1 sobre superficie */
+  --texto-tenue: #8aa6ba;    /* 6,8:1 sobre superficie */
+
+  /* Acento de zona (derivado del matiz) */
+  --acento: hsl(var(--h) 85% 72%);          /* texto y relleno: min 4,9:1 sobre superficie */
+  --acento-fuerte: hsl(var(--h) 85% 58%);   /* brillos y decoración, no texto */
+  --acento-oscuro: hsl(var(--h) 55% 20%);   /* fondos tintados */
+  --acento-tinte: hsl(var(--h) 70% 60% / 0.14);
+  --acento-brillo: hsl(var(--h) 90% 65% / 0.55);
+  --sobre-acento: #04101a;                  /* texto sobre --acento: min 5,4:1 */
+  --acento-2: hsl(calc(var(--h) + 40) 85% 72%);   /* análogo, para variar criaturas */
+  --acento-3: hsl(calc(var(--h) + 180) 85% 72%);  /* complementario, para el destello de eventos */
+
+  /* Monedas y estados (fijos) */
+  --luz: #ffe08a;            /* luz: 13,5:1 */
+  --perla: #f2e9ff;          /* moneda del primer reinicio */
+  --esencia: #7bf4b8;        /* moneda del segundo */
+  --abismo: #ff9fd0;         /* moneda del tercero */
+  --ok: #6ef0b0;
+  --aviso: #ffd36e;
+  --peligro: #ff8a98;        /* 7,7:1 */
+
+  /* Tipografía (fuentes del sistema) */
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fuente-num: ui-rounded, "SF Pro Rounded", system-ui, "Segoe UI", Roboto, sans-serif;
+  --fuente-mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.75rem;
+  --t-num: 2.5rem;           /* contador de luz */
+  --t-hero: 3.25rem;
+  --peso-normal: 400;
+  --peso-medio: 600;
+  --peso-fuerte: 800;
+  --interlinea: 1.4;
+
+  /* Espaciado (base 4) */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+
+  /* Tamaños */
+  --toque: 44px;             /* mínimo de cualquier botón */
+  --barra-alto: 56px;        /* barra de pestañas */
+  --criatura-central: min(56vw, 240px);
+  --ancho-max: 480px;
+
+  /* Radios */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  /* Sombras y brillos */
+  --sombra: 0 6px 20px rgb(0 0 0 / 0.45);
+  --sombra-chica: 0 2px 8px rgb(0 0 0 / 0.4);
+  --brillo: 0 0 18px var(--acento-brillo);
+  --brillo-fuerte: 0 0 32px var(--acento-brillo), 0 0 6px var(--acento);
+  --anillo-foco: 0 0 0 3px var(--fondo-0), 0 0 0 5px var(--acento);
+
+  /* Movimiento */
+  --d-rapida: 120ms;
+  --d-normal: 220ms;
+  --d-lenta: 420ms;
+  --d-zona: 1100ms;          /* cambio de paleta al pasar de zona (v3: 0,6 a 1,5 s) */
+  --velo-zona-pico: 0.55;    /* v3: opacidad máxima del velo de color de la transición */
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --curva-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pulso: 3200ms;           /* respiración de la criatura central */
+}
+
+/* v2: colores fijos de los sistemas nuevos (no cambian con la zona) */
+:root {
+  --guardian: #ff9a6b;       /* guardianes: 8,3:1 sobre superficie */
+  --sobre-guardian: #1a0a04; /* texto sobre --guardian: 9,3:1 */
+  --rareza: #ffc6ec;         /* texto de rarezas: 12:1 */
+  --rareza-grad: linear-gradient(120deg, #ffe08a, #ff9fd0, #a9a0ff, #7bf4b8, #ffe08a);
+  --rareza-brillo: 0 0 14px #ff9fd099, 0 0 4px #ffe08a;
+  --hab-1: #8fd8ff;          /* habilidades activas (4): 11,1:1 */
+  --hab-2: #ffe08a;
+  --hab-3: #7bf4b8;
+  --hab-4: #ff9fd0;
+  --encargo: var(--acento);  /* encargos usan el acento de la zona */
+  --punto-aviso: var(--aviso);  /* puntito de novedad en pestañas */
+  --bitacora-papel: #0a1626; /* fondo de las entradas de la bitácora */
+  --bitacora-tinta: #cfe3ee; /* texto de ambiente: 12:1 */
+  --tam-texto: 1;            /* factor de tamaño de texto (ajustes) */
+  --d-musica-fundido: 2400ms;/* cambio de música al cambiar de zona */
+  /* v3: respaldo y almacenamiento (estados con ícono o texto, no solo color) */
+  --protegido: var(--ok);    /* "tu partida está protegida" */
+  --desprotegido: var(--aviso);/* "el navegador podría borrarla..." */
+  --aviso-respaldo-alto: 3.5rem;/* alto del aviso de respaldo */
+}
+
+/* Tamaño de texto (ajustes): JS pone data-texto="1|2|3" en <html>.
+   Los tamaños en rem escalan con el font-size de la raíz. */
+:root[data-texto="1"] { font-size: 100%; }
+:root[data-texto="2"] { font-size: 112.5%; }
+:root[data-texto="3"] { font-size: 125%; }
+
+/* Alto contraste (ajustes): data-contraste="alto" en <html> */
+:root[data-contraste="alto"] {
+  --fondo-0: #000000;
+  --fondo-1: #000000;
+  --superficie: #05080c;
+  --superficie-2: #10161d;
+  --borde: #ffffff;
+  --texto: #ffffff;
+  --texto-suave: #eaeaea;
+  --texto-tenue: #d0d0d0;    /* 11,2:1 */
+  --acento: hsl(var(--h) 100% 80%);
+  --acento-fuerte: hsl(var(--h) 100% 70%);
+  --sobre-acento: #000000;
+  --bitacora-papel: #000000;
+  --bitacora-tinta: #ffffff;
+  --anillo-foco: 0 0 0 3px #000000, 0 0 0 6px #ffffff;
+}
+
+/* Paleta segura para daltónicos: data-paleta="daltonico" en <html>.
+   Estados por azul / naranja / magenta (nunca rojo contra verde);
+   el estado siempre lleva además ícono o texto. */
+:root[data-paleta="daltonico"] {
+  --ok: #7fd0ff;             /* 10,2:1 */
+  --aviso: #ffe08a;
+  --peligro: #ff9d5c;        /* 8,5:1 */
+  --esencia: #8fd8ff;
+  --abismo: #ffb0e0;
+  --hab-3: #8fd8ff;
+  --guardian: #ffb26b;
+}
+
+/* Reducir movimiento: data-movimiento="reducido" en <html> (ajuste propio)
+   y lo mismo si el sistema lo pide. JS también apaga partículas y pulsos. */
+:root[data-movimiento="reducido"] {
+  --d-rapida: 1ms;
+  --d-normal: 1ms;
+  --d-lenta: 1ms;
+  --d-zona: 1ms;
+  --d-musica-fundido: 2400ms;
+  --pulso: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-rapida: 1ms;
+    --d-normal: 1ms;
+    --d-lenta: 1ms;
+    --d-zona: 1ms;
+    --pulso: 0ms;
+  }
+}
+
+/* Modo ahorro (ajustes o sugerido): data-ahorro="si" en <html>.
+   Sin brillos grandes; el canvas baja a 30 fps y menos partículas (lo hace JS). */
+:root[data-ahorro="si"] {
+  --brillo: 0 0 8px var(--acento-brillo);
+  --brillo-fuerte: 0 0 12px var(--acento-brillo);
+  --rareza-brillo: 0 0 6px #ff9fd099;
+  --sombra: 0 3px 8px rgb(0 0 0 / 0.45);
+}

@@ -1,0 +1,7 @@
+# Lo que está en git pero no se distribuye (un patrón por línea).
+tests/
+sim/
+abrir.cmd
+package.json
+assets/icono-maskable.svg
+assets/icono-apple.svg

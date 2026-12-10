@@ -1,0 +1,15 @@
+/* Hondo v4: estilo de la pagina 404. Usa tokens.css (se enlaza antes). Sin inline, sin fuentes externas. */
+.p404 { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+  padding: 24px; box-sizing: border-box; text-align: center; color: var(--texto); font-family: var(--fuente);
+  background: radial-gradient(ellipse at 50% 30%, #14405e 0%, var(--fondo-1) 55%, var(--fondo-0) 100%); }
+.p404-caja { max-width: 360px; }
+.p404-medusa { width: 96px; height: 96px; margin: 0 auto 16px; display: block; animation: p404-flota 3.2s ease-in-out infinite; }
+.p404-num { font-family: var(--fuente-num); font-weight: 800; font-size: 3.25rem; line-height: 1; margin: 0 0 8px;
+  color: var(--luz); text-shadow: 0 0 24px rgba(255, 224, 138, .45); font-variant-numeric: tabular-nums; }
+.p404-titulo { font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; }
+.p404-texto { color: var(--texto-suave); font-size: .9375rem; line-height: 1.5; margin: 0 0 24px; }
+.p404-boton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 28px; border-radius: 999px;
+  background: hsl(180 85% 72%); color: #04101a; font-weight: 600; font-size: 1rem; text-decoration: none; }
+.p404-boton:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+@keyframes p404-flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .p404-medusa { animation: none; } }

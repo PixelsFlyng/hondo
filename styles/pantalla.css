@@ -1,0 +1,144 @@
+/* Hondo: pantalla. HUD, criatura, combo, potenciadores, eventos y tienda. Solo variables de base.css y tokens. */
+
+/* HUD: las cifras no saltan al cambiar */
+#luz-valor, #prod-valor, #metros-valor { display: inline-block; min-width: 3ch; }
+#luz-valor { min-width: 0; }
+#zona-nombre { margin-left: var(--espacio-1); }
+#desafio-caja { color: var(--aviso); }
+#presion-caja { color: var(--c-fragmento); }
+/* La barra se escala con transform (sin layout en cada cambio) */
+#objetivo-barra {
+  width: 100%;
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+  transition: transform var(--d-normal) var(--curva);
+}
+
+/* Criatura central: el dibujo lo hace el canvas, el botón solo recibe el toque */
+#criatura:focus-visible { outline-offset: 6px; border-radius: 50%; }
+
+/* Combo y potenciadores */
+#combo {
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 1px solid var(--c-acento);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--c-superficie) 80%, transparent);
+  color: var(--c-acento);
+  font-weight: var(--peso-fuerte);
+  transform: scale(calc(1 + var(--combo-p, 0) * 0.25));
+  transform-origin: top right;
+  transition: transform var(--d-normal) var(--curva);
+  box-shadow: var(--brillo);
+}
+#potenciadores { flex-direction: column; align-items: flex-start; pointer-events: none; }
+.potenciador {
+  padding: 2px var(--espacio-2);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--c-superficie-2) 85%, transparent);
+  border: 1px solid var(--c-borde);
+  font-size: var(--t-xs);
+  font-weight: var(--peso-medio);
+  font-variant-numeric: tabular-nums;
+}
+.potenciador--prod { border-color: var(--c-luz); color: var(--c-luz); }
+.potenciador--toque { border-color: var(--c-acento); color: var(--c-acento); }
+.potenciador--combo { border-color: var(--acento-3); color: var(--acento-3); }
+
+/* Eventos tocables: cruzan la escena con transform */
+.evento {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  min-width: var(--tactil);
+  min-height: var(--tactil);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--sobre-acento);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate(calc(var(--px, 0) * 1px - 50%), calc(var(--py, 0) * 1px - 50%));
+  background: radial-gradient(circle, var(--c-luz) 0%, color-mix(in srgb, var(--c-luz) 50%, transparent) 45%, transparent 72%);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--c-luz) 60%, transparent);
+  animation: evento-brilla 1.4s ease-in-out infinite alternate;
+}
+.evento__n { font-weight: var(--peso-fuerte); font-size: var(--t-md); }
+.evento--burbuja {
+  width: 60px; height: 60px;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--texto) 85%, transparent) 0%, color-mix(in srgb, var(--c-acento) 35%, transparent) 40%, color-mix(in srgb, var(--c-acento) 10%, transparent) 70%);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--c-acento) 60%, transparent), 0 0 16px var(--acento-brillo);
+}
+.evento--cardumen {
+  width: 44px; height: 44px;
+  background: radial-gradient(ellipse at 40% 50%, var(--c-acento-2) 0%, color-mix(in srgb, var(--c-acento-2) 40%, transparent) 55%, transparent 75%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c-acento-2) 55%, transparent);
+}
+.evento--medusa {
+  width: 72px; height: 72px;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 50% 35%, var(--acento-3) 0%, color-mix(in srgb, var(--acento-3) 40%, transparent) 55%, transparent 80%);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--acento-3) 60%, transparent);
+}
+.evento--corriente {
+  width: 84px; height: 48px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c-acento) 55%, transparent), transparent);
+  box-shadow: 0 0 20px var(--acento-brillo);
+}
+.evento--ballena {
+  width: 88px; height: 56px;
+  border-radius: 60% 40% 50% 50%;
+  background: radial-gradient(ellipse at 40% 45%, var(--c-perla) 0%, color-mix(in srgb, var(--c-perla) 45%, transparent) 55%, transparent 80%);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--c-perla) 55%, transparent);
+}
+.evento--dorado {
+  width: 52px; height: 52px;
+  background: radial-gradient(circle, var(--aviso) 0%, color-mix(in srgb, var(--aviso) 55%, transparent) 40%, transparent 70%);
+  box-shadow: 0 0 30px var(--aviso);
+  animation-duration: 0.5s;
+}
+@keyframes evento-brilla {
+  from { filter: brightness(0.9); }
+  to { filter: brightness(1.35); }
+}
+
+/* Tienda de criaturas */
+.compra-cantidad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-2);
+  margin-bottom: var(--espacio-3);
+}
+.compra-cantidad .boton { padding: 0; }
+.criaturas-lista { display: grid; gap: var(--espacio-2); }
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "cabeza boton" "prod boton" "hito boton";
+  column-gap: var(--espacio-3);
+  align-items: center;
+  min-width: 0;
+  transition: border-color var(--d-normal), box-shadow var(--d-normal);
+}
+.fila__cabeza { grid-area: cabeza; display: flex; gap: var(--espacio-2); align-items: baseline; min-width: 0; }
+.fila__nombre { font-weight: var(--peso-medio); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila__cant { color: var(--c-acento); font-weight: var(--peso-fuerte); }
+.fila__prod { grid-area: prod; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila__hito { grid-area: hito; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila__boton {
+  grid-area: boton;
+  flex-direction: column;
+  gap: 0;
+  width: 8.5rem;
+  padding: var(--espacio-1) var(--espacio-2);
+  font-size: var(--t-sm);
+  line-height: 1.2;
+}
+.fila__costo { font-size: var(--t-xs); font-weight: var(--peso-normal); text-align: center; }
+.fila.bloqueado { grid-template-areas: "cabeza" "prod"; grid-template-columns: minmax(0, 1fr); }

@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Hondo",
+  "short_name": "Hondo",
+  "description": "Un juego idle de luz y profundidad para el celu. Sin anuncios, sin compras, sin esperas.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#040a12",
+  "theme_color": "#040a12",
+  "icons": [
+    { "src": "assets/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
